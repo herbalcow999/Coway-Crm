@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coway Care CRM — Prototype P15</title>
+<style>
+:root{--navy:#142c46;--blue:#176b87;--teal:#16a6a1;--sky:#eaf4f7;--paper:#f5f8fa;--ink:#182b3a;--muted:#6b7c8b;--line:#dce6eb;--white:#fff;--gold:#e6a23c;--red:#d95b5b;--green:#23845f;--shadow:0 8px 28px rgba(18,48,70,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#a4e5df,#26a7a5);display:grid;place-items:center;color:#0f3951;font-weight:900;font-size:19px}.brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand span{display:block;color:#b6ccd8;font-size:11px;margin-top:2px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c9d9e2;border-radius:10px;text-align:left;padding:12px 13px;font:inherit;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#244864;color:#fff}.nav i{font-style:normal;width:20px;text-align:center;font-size:16px}.side-note{margin-top:auto;padding:14px;background:#1c3a56;border:1px solid #31536d;border-radius:12px;color:#c5d8e3;font-size:11px}.side-note strong{display:block;color:white;margin-bottom:5px}.main{min-width:0;padding:26px 30px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:1.2px;font-size:10px;font-weight:800}.top h1{margin:4px 0 0;font-size:25px;letter-spacing:-.7px}.top-right{display:flex;align-items:center;gap:12px}.demo-chip{padding:7px 11px;border-radius:20px;background:#e4f5ed;color:#176b48;font-size:11px;font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:#dcecf1;color:var(--navy);display:grid;place-items:center;font-weight:800}.notice{border:1px solid #ecd9a8;background:#fff8e8;color:#73561b;border-radius:10px;padding:10px 13px;font-size:12px;margin-bottom:18px}.page{display:none}.page.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:4px 0 17px}.sectionhead h2{font-size:18px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:12px}.btn{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 13px;color:var(--ink);font:600 12px/1.2 system-ui,-apple-system,Segoe UI,Arial,sans-serif;cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.soft{background:#eaf4f7;border-color:#d7e9ef;color:var(--blue)}.btn.danger{color:#a34444;background:#fff7f7}.btn:hover{filter:brightness(.97)}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:15px 0 21px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:27px;font-weight:800;letter-spacing:-.8px;margin-top:5px}.stat-foot{font-size:10px;color:var(--muted);margin-top:2px}.two{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel h3{margin:0 0 13px;font-size:14px}.panel-sub{color:var(--muted);font-size:11px;margin-top:-8px;margin-bottom:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#7a8c99;font-size:10px;text-transform:uppercase;letter-spacing:.6px;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:11px 9px;border-bottom:1px solid #edf1f4;font-size:12px}tr:last-child td{border-bottom:0}.id{font-weight:800;color:var(--blue)}.muted{color:var(--muted)}.badge{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700}.b-green{background:#e7f6ee;color:#18734d}.b-yellow{background:#fff3d9;color:#92600d}.b-red{background:#ffeded;color:#a64040}.b-blue{background:#e9f3f8;color:#256680}.b-gray{background:#edf1f4;color:#536574}.action{border:0;background:none;color:var(--blue);cursor:pointer;font:700 11px/1.2 system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding:4px}.searchrow{display:flex;gap:9px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.search{border:1px solid var(--line);padding:10px 12px;border-radius:9px;min-width:220px;max-width:100%;font:inherit;font-size:12px;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#65a5b9;box-shadow:0 0 0 3px #e5f3f7;outline:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#516574}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;font:inherit;font-size:12px;background:white}.field textarea{min-height:75px;resize:vertical}.modal-back{position:fixed;inset:0;background:rgba(8,28,43,.48);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal-back.show{display:flex}.modal{background:white;width:min(600px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 20px 70px #08243a44}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h3{margin:0;font-size:17px}.x{border:0;background:#f0f4f6;border-radius:50%;width:30px;height:30px;cursor:pointer}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.empty{padding:30px;text-align:center;color:var(--muted)}.schedule{display:grid;gap:9px}.schedule-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px}.schedule-item strong{font-size:12px;display:block}.schedule-item small{color:var(--muted);font-size:10px}.toast{position:fixed;right:22px;bottom:22px;background:#173952;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;display:none;z-index:12}.toast.show{display:block}.footer-note{margin-top:18px;color:var(--muted);font-size:10px}.quick{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:10px;color:#4d6576;background:#f0f5f7;border-radius:6px;padding:5px 8px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:12px 14px;gap:12px}.brand{padding:4px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.side-note{display:none}.main{padding:20px 16px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.two{grid-template-columns:1fr}.top h1{font-size:21px}.top-right .demo-chip{display:none}.sectionhead{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:23px}}
+.order-note{font-size:11px;color:var(--muted)}
+
+.strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.strategy-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.strategy-code{display:inline-block;background:#e8f4f6;color:#1c6475;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.strategy-card h3{font-size:13px;margin:11px 0 8px;line-height:1.35}
+.strategy-card p{font-size:11px;line-height:1.55;color:#526675;margin:7px 0}
+.strategy-status{display:inline-block;margin-top:7px;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:800}
+.strategy-status.done{background:#e9f6ef;color:#24744d}.strategy-status.partial{background:#fff4df;color:#95650d}.strategy-status.planned{background:#eff2f5;color:#596b78}
+@media(max-width:850px){.strategy-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="brandmark">C</div><div><strong>Coway Care CRM</strong><span>Customer service prototype · P15</span></div></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><i>⌂</i>Ringkasan</button>
+  <button data-page="customers"><i>♙</i>Data Pelanggan</button>
+  <button data-page="tickets"><i>▤</i>Ticketing Keluhan</button>
+  <button data-page="schedule"><i>◷</i>Jadwal Heart Service</button>
+  <button data-page="promos"><i>★</i>Promosi & Penawaran</button>
+  <button data-page="orders"><i>▣</i>Order & CCP</button>
+  <button data-page="strategy"><i>◎</i>Peta Strategi CRM</button>
+ </nav>
+ <div class="side-note"><strong>Mode simulasi / data dummy</strong>Data dummy tersimpan di browser lokal (localStorage), tidak terhubung ke server atau sistem resmi Coway.</div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">Customer relationship management</div><h1 id="pageTitle">Ringkasan Layanan</h1></div><div class="top-right"><span class="demo-chip">DEMO · OFFLINE</span><div class="avatar">CC</div></div></header>
+ <div class="notice">Prototipe akademik P15 dengan data dummy. Fitur reminder/promo menghasilkan teks untuk disalin (belum mengirim WhatsApp). Modul Order & CCP mensimulasikan batal otomatis jika status masih Pending CCP setelah 30 hari sejak key-in.</div>
+ <section class="page" id="page-strategy">
+  <div class="sectionhead"><div><h2>Peta strategi CRM — P10 ke fitur</h2><p>Hubungan faktor SWOT, strategi TOWS, modul prototipe, dan status implementasi.</p></div><span class="tag">Referensi: Worksheet P10 & P12</span></div>
+  <div class="notice" style="margin:0 0 14px">Catatan konsistensi: P10 memuat faktor tambahan pada inventaris SWOT yang tidak semuanya masuk tabel IFAS/EFAS. W2+O4 dan S5+T2 perlu dipastikan kembali terhadap keputusan akhir kelompok. W1, W2, W3 merupakan gap verifikasi dari dokumen publik, bukan klaim bahwa proses internal Coway pasti tidak tersedia.</div>
+  <div class="strategy-grid">
+   <article class="strategy-card"><div class="strategy-code">S1 + O3</div><h3>Heart Service rutin + peluang retensi berkala</h3><p><b>Faktor:</b> Heart Service/CODY setiap dua bulan; siklus perawatan menciptakan titik interaksi rutin.</p><p><b>Fitur:</b> Jadwal & reminder Heart Service + riwayat servis.</p><span class="strategy-status done">Berjalan · 20 jadwal dummy</span></article>
+   <article class="strategy-card"><div class="strategy-code">W1 + O2</div><h3>Integrasi histori pelanggan + teknologi omnichannel</h3><p><b>Faktor:</b> integrasi data lintas kanal belum terverifikasi dari sumber publik; platform omnichannel tersedia.</p><p><b>Fitur:</b> Database pelanggan dan timeline interaksi.</p><span class="strategy-status done">Berjalan lokal · belum terintegrasi kanal</span></article>
+   <article class="strategy-card"><div class="strategy-code">W2 + T3</div><h3>Pengukuran layanan + risiko keluhan tak tertangani</h3><p><b>Faktor:</b> data publik response time/FCR belum ditemukan; keluhan yang tak tertangani berisiko memicu churn/reputasi negatif.</p><p><b>Fitur:</b> Ticketing, PIC, status, dan monitoring SLA.</p><span class="strategy-status partial">Ticketing berjalan · timestamp SLA belum tersedia</span></article>
+   <article class="strategy-card"><div class="strategy-code">W2 + O4</div><h3>Data layanan + peluang otomasi pengingat dan survei</h3><p><b>Faktor:</b> baseline layanan belum tersedia; riwayat servis dapat dimanfaatkan untuk reminder dan survei.</p><p><b>Fitur:</b> Dashboard KPI, Response Time, FCR, On-Time Completion, dan CSAT.</p><span class="strategy-status partial">Dashboard ringkasan tersedia · KPI belum dapat dihitung</span></article>
+   <article class="strategy-card"><div class="strategy-code">S2 + O1</div><h3>Konsultasi/dukungan teknis + pertumbuhan pasar</h3><p><b>Faktor:</b> konsultasi dan dukungan teknisi resmi; peluang pertumbuhan pasar water purifier.</p><p><b>Fitur:</b> Lead form dan jadwal konsultasi.</p><span class="strategy-status planned">Backlog · belum diimplementasikan</span></article>
+   <article class="strategy-card"><div class="strategy-code">S1 + T1</div><h3>Layanan personal + persaingan merek</h3><p><b>Faktor:</b> Heart Service sebagai pembeda; kompetisi merek purifier.</p><p><b>Fitur:</b> Survei CSAT dan tindak lanjut personal.</p><span class="strategy-status planned">Backlog · survei formal belum ada</span></article>
+   <article class="strategy-card"><div class="strategy-code">S5 + T2</div><h3>Filter package + sensitivitas biaya (hipotesis)</h3><p><b>Faktor:</b> filter package tersedia; sensitivitas biaya masih hipotesis dan perlu validasi pelanggan.</p><p><b>Fitur:</b> Reminder masa paket dan rekomendasi filter package.</p><span class="strategy-status planned">Backlog · S5 belum masuk skor IFAS</span></article>
+   <article class="strategy-card"><div class="strategy-code">W3 + T2</div><h3>Skema loyalitas belum terverifikasi + sensitivitas biaya</h3><p><b>Faktor:</b> loyalty scheme terpadu belum terverifikasi dari sumber publik; sensitivitas biaya perlu survei.</p><p><b>Fitur:</b> Pilot engagement non-poin tanpa menjanjikan reward yang belum disetujui.</p><span class="strategy-status planned">Backlog · belum dibangun</span></article>
+  </div>
+  <div class="footer-note">Rujukan publik: Coway Services & FAQ (Heart Service setiap dua bulan); Telkom OCA sebagai contoh teknologi omnichannel. Ketersediaan platform OCA tidak membuktikan prototipe ini terintegrasi, atau bahwa konfigurasi OCA tertentu digunakan Coway.</div>
+ </section>
+ <section class="page active" id="page-dashboard">
+  <div class="sectionhead"><div><h2>Dashboard layanan</h2><p>Ringkasan data pelanggan, tiket, dan jadwal perawatan.</p></div><div class="quick"><button class="btn" onclick="resetDemo()">Reset data demo</button><button class="btn soft" onclick="openCustomer()">+ Pelanggan</button><button class="btn primary" onclick="openTicket()">+ Tiket Keluhan</button></div></div>
+  <div class="stats" id="stats"></div>
+  <div class="two">
+   <div class="panel"><h3>Tiket terbaru</h3><div class="panel-sub">Pantau penanganan keluhan pelanggan</div><div class="table-wrap"><table><thead><tr><th>No. Tiket</th><th>Pelanggan</th><th>Keluhan</th><th>Status</th></tr></thead><tbody id="recentTickets"></tbody></table></div></div>
+   <div class="panel"><h3>Jadwal Heart Service terdekat</h3><div class="panel-sub">Contoh reminder berdasarkan jadwal berikutnya</div><div id="upcoming" class="schedule"></div></div>
+  </div>
+  <div class="panel" style="margin-top:15px"><div class="sectionhead" style="margin-top:0"><div><h3 style="margin:0">Order & Credit Checking Process</h3><p>Pending CCP dipantau terhadap batas 30 hari sejak key-in.</p></div><button class="btn soft" onclick="navigate('orders')">Buka Order & CCP</button></div><div class="table-wrap"><table><thead><tr><th>No. Order</th><th>Pelanggan</th><th>Tanggal Key-in</th><th>Batas 30 Hari</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
+  <div class="footer-note">Tujuan P15: menghubungkan strategi P10, modul CRM, dan bukti pengujian P12–P14. Semua data pada aplikasi ini tetap dummy.</div>
+ </section>
+ <section class="page" id="page-customers">
+  <div class="sectionhead"><div><h2>Data pelanggan</h2><p>Database pelanggan dan ringkasan histori perawatan.</p></div><button class="btn primary" onclick="openCustomer()">+ Tambah Pelanggan</button></div>
+  <div class="panel"><div class="searchrow"><input class="search" id="customerSearch" placeholder="Cari ID, nama samaran, atau produk..." oninput="renderCustomers()"><button class="btn" onclick="exportCSV()">Ekspor CSV</button><span class="tag" id="customerCount"></span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Nama samaran</th><th>Produk</th><th>Paket</th><th>Instalasi</th><th>Servis terakhir</th><th>Heart Service berikutnya</th><th>Status</th><th></th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="page-tickets">
+  <div class="sectionhead"><div><h2>Ticketing keluhan</h2><p>Catat keluhan, tentukan PIC, dan pantau status penyelesaian.</p></div><button class="btn primary" onclick="openTicket()">+ Buat Tiket</button></div>
+  <div class="panel"><div class="searchrow"><input class="search" id="ticketSearch" placeholder="Cari nomor tiket / pelanggan..." oninput="renderTickets()"><select class="search" id="ticketFilter" onchange="renderTickets()"><option value="">Semua status</option><option>Baru</option><option>Diproses</option><option>Selesai</option></select><span class="tag">SLA contoh: respons ≤ 60 menit · standar ≤ 48 jam</span></div><div class="table-wrap"><table><thead><tr><th>No. Tiket</th><th>Tanggal</th><th>Pelanggan</th><th>Kategori</th><th>Prioritas</th><th>PIC</th><th>Status</th><th></th></tr></thead><tbody id="ticketRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="page-schedule">
+  <div class="sectionhead"><div><h2>Jadwal Heart Service</h2><p>Pengingat perawatan berdasarkan tanggal layanan berikutnya.</p></div><button class="btn" onclick="renderSchedule()">Perbarui Daftar</button></div>
+  <div class="panel"><div class="notice" style="margin:0 0 14px">Heart Service berkala menjadi dasar strategi S-O pada P10. Jadwal dalam prototipe ini merupakan simulasi, bukan jadwal kunjungan pelanggan Coway yang sebenarnya.</div><div class="table-wrap"><table><thead><tr><th>Pelanggan</th><th>Produk</th><th>Jadwal berikutnya</th><th>Status</th><th>Pengingat</th></tr></thead><tbody id="scheduleRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="page-promos">
+  <div class="sectionhead"><div><h2>Promosi & penawaran</h2><p>Kelola katalog promo layanan, perpanjangan paket, dan draf pesan siaran.</p></div><button class="btn primary" onclick="openPromo()">+ Tambah Promo</button></div>
+  <div class="panel">
+   <div class="searchrow"><span class="tag" id="promoEligibleCount"></span><span class="tag">Hanya dikirim ke pelanggan dengan status persetujuan pesan: Ya</span></div>
+   <div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama Program Promo</th><th>Target Segmen</th><th>Berlaku Hingga</th><th>Status</th><th>Aksi Broadcast</th></tr></thead><tbody id="promoRows"></tbody></table></div>
+  </div>
+ </section>
+ <section class="page" id="page-orders">
+  <div class="sectionhead"><div><h2>Order & Credit Checking Process (CCP)</h2><p>Pantau key-in order, status dokumen, batas 30 hari, dan pembatalan otomatis.</p></div><button class="btn primary" onclick="openOrder()">+ Tambah Order</button></div>
+  <div class="notice" style="margin:0 0 14px">Aturan demo: order yang masih berstatus <b>Pending CCP</b> dan telah mencapai 30 hari sejak tanggal key-in akan ditandai <b>Batal Otomatis</b>. Data bersifat dummy. Pemeriksaan berjalan saat aplikasi dibuka/diaktifkan dan berkala selama tab terbuka; ini simulasi sisi browser, bukan scheduler server Coway.</div>
+  <div class="stats" id="orderStats"></div>
+  <div class="panel"><div class="searchrow"><input class="search" id="orderSearch" placeholder="Cari nomor order / ID pelanggan..." oninput="renderOrders()"><select class="search" id="orderFilter" onchange="renderOrders()"><option value="">Semua status</option><option>Pending CCP</option><option>Dokumen Dilengkapi</option><option>Analisis CCP</option><option>Disetujui</option><option>Ditolak</option><option>Siap Instalasi</option><option>Batal Otomatis</option></select><span class="tag">Aturan: Pending CCP ≥ 30 hari sejak key-in → batal otomatis</span></div><div class="table-wrap"><table><thead><tr><th>No. Order</th><th>Pelanggan</th><th>Produk</th><th>Tanggal Key-in</th><th>Batas 30 hari</th><th>Status</th><th>Catatan / Aksi</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
+ </section>
+</main>
+</div>
+
+<!-- Modal Pelanggan -->
+<div class="modal-back" id="customerModal"><div class="modal"><div class="modal-head"><h3 id="customerModalTitle">Tambah pelanggan</h3><button class="x" onclick="closeModal('customerModal')">✕</button></div><form id="customerForm"><input type="hidden" id="customerEditId"><div class="formgrid">
+ <div class="field"><label>ID Pelanggan</label><input id="cId" required placeholder="CW-021"></div><div class="field"><label>Nama samaran</label><input id="cName" required placeholder="Pelanggan 021"></div>
+ <div class="field"><label>Produk</label><select id="cProduct"><option>Water Purifier A</option><option>Water Purifier B</option><option>Air Purifier C</option><option>Water Purifier D</option></select></div><div class="field"><label>Paket</label><select id="cPlan"><option>Kontrak berjalan</option><option>Filter package</option><option>Perlu konfirmasi</option></select></div>
+ <div class="field"><label>Tanggal instalasi</label><input type="date" id="cInstall" required></div><div class="field"><label>Servis terakhir</label><input type="date" id="cLast"></div><div class="field"><label>Heart Service berikutnya</label><input type="date" id="cNext" required></div>
+ <div class="field"><label>Status pelanggan</label><select id="cStatus"><option>Aktif</option><option>Perlu tindak lanjut</option><option>Nonaktif</option></select></div><div class="field"><label>Persetujuan pesan layanan</label><select id="cConsent"><option value="Ya">Ya (simulasi)</option><option value="Belum">Belum tercatat</option></select></div>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('customerModal')">Batal</button><button class="btn primary" type="submit">Simpan Pelanggan</button></div></form></div></div>
+
+<!-- Modal Tiket -->
+<div class="modal-back" id="ticketModal"><div class="modal"><div class="modal-head"><h3>Buat tiket keluhan</h3><button class="x" onclick="closeModal('ticketModal')">✕</button></div><form id="ticketForm"><div class="formgrid">
+ <div class="field"><label>Pelanggan</label><select id="tCustomer" required></select></div><div class="field"><label>Kategori</label><select id="tCategory"><option>Gangguan produk</option><option>Heart Service</option><option>Penggantian filter</option><option>Informasi paket</option><option>Instalasi</option><option>Lainnya</option></select></div>
+ <div class="field"><label>Prioritas</label><select id="tPriority"><option>Normal</option><option>Urgent</option></select></div><div class="field"><label>Penanggung jawab (PIC)</label><select id="tPic"><option>Customer Service</option><option>CODY</option><option>Teknisi</option><option>Koordinator Layanan</option></select></div>
+ <div class="field full"><label>Deskripsi keluhan</label><textarea id="tIssue" required placeholder="Tuliskan ringkasan kendala pelanggan..."></textarea></div>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('ticketModal')">Batal</button><button class="btn primary" type="submit">Simpan Tiket</button></div></form></div></div>
+
+<!-- Modal Promo -->
+<div class="modal-back" id="promoModal"><div class="modal"><div class="modal-head"><h3>Tambah program promosi</h3><button class="x" onclick="closeModal('promoModal')">✕</button></div><form id="promoForm"><div class="formgrid">
+ <div class="field"><label>Kode Promo</label><input id="pCode" required placeholder="PROMO-FILTER20"></div>
+ <div class="field"><label>Berlaku Hingga</label><input type="date" id="pValid" required></div>
+ <div class="field full"><label>Nama Program Promo</label><input id="pTitle" required placeholder="Diskon 20% Perpanjangan Paket Filter"></div>
+ <div class="field"><label>Target Segmen</label><select id="pSegment"><option>Semua Pelanggan Aktif</option><option>Filter Package</option><option>Perlu Konfirmasi Paket</option><option>Pelanggan Loyal (> 1 Tahun)</option></select></div>
+ <div class="field"><label>Status Promo</label><select id="pStatus"><option>Aktif</option><option>Berakhir</option></select></div>
+ <div class="field full"><label>Detail Penawaran & Template Pesan</label><textarea id="pDesc" required placeholder="Contoh: Dapatkan potongan 20% untuk perpanjangan paket filter tahunan sebelum masa kontrak berakhir."></textarea></div>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('promoModal')">Batal</button><button class="btn primary" type="submit">Simpan Promo</button></div></form></div></div>
+
+<!-- Modal Order & CCP -->
+<div class="modal-back" id="orderModal"><div class="modal"><div class="modal-head"><h3>Tambah order / key-in</h3><button class="x" onclick="closeModal('orderModal')">✕</button></div><form id="orderForm"><div class="formgrid">
+ <div class="field"><label>Pelanggan</label><select id="oCustomer" required></select></div>
+ <div class="field"><label>Produk</label><select id="oProduct"><option>Water Purifier A</option><option>Water Purifier B</option><option>Air Purifier C</option><option>Water Purifier D</option></select></div>
+ <div class="field"><label>Tanggal key-in</label><input type="date" id="oKeyIn" required></div>
+ <div class="field"><label>Status proses CCP</label><select id="oStatus"><option>Pending CCP</option><option>Dokumen Dilengkapi</option><option>Analisis CCP</option><option>Disetujui</option><option>Ditolak</option><option>Siap Instalasi</option></select></div>
+ <div class="field full"><label>Catatan / dokumen yang masih diperlukan</label><textarea id="oNote" placeholder="Contoh: recurring link / dokumen pendukung belum lengkap"></textarea></div>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('orderModal')">Batal</button><button class="btn primary" type="submit">Simpan Order</button></div></form></div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const today=new Date(); const iso=d=>{const x=new Date(d);return x.toISOString().slice(0,10)}; const addDays=(n)=>{let d=new Date();d.setDate(d.getDate()+n);return iso(d)}; const fmt=s=>s?new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'-';
+const serviceOffsets=[-12,-5,-2,0,1,2,3,4,5,6,8,10,12,14,16,18,20,24,28,30];
+const seedCustomers=Array.from({length:20},(_,i)=>{let n=i+1;return{id:`CW-${String(n).padStart(3,'0')}`,name:`Pelanggan ${String(n).padStart(3,'0')}`,product:['Water Purifier A','Water Purifier B','Air Purifier C','Water Purifier D'][i%4],plan:['Kontrak berjalan','Kontrak berjalan','Filter package','Perlu konfirmasi'][i%4],install:addDays(-220-n*12),last:addDays(-35-((i*3)%60)),next:addDays(serviceOffsets[i]),status:i===7?'Perlu tindak lanjut':'Aktif',consent:i%3===0?'Belum':'Ya'}});
+const seedTickets=[
+{id:'TCK-001',date:iso(new Date()),customer:'CW-004',category:'Gangguan produk',priority:'Urgent',pic:'Teknisi',issue:'Produk tidak mengalirkan air (simulasi).',status:'Diproses'},
+{id:'TCK-002',date:iso(new Date()),customer:'CW-008',category:'Heart Service',priority:'Normal',pic:'CODY',issue:'Konfirmasi jadwal perawatan berkala.',status:'Baru'},
+{id:'TCK-003',date:iso(new Date()),customer:'CW-012',category:'Penggantian filter',priority:'Normal',pic:'CODY',issue:'Menanyakan jadwal penggantian filter.',status:'Selesai'},
+{id:'TCK-004',date:iso(new Date()),customer:'CW-016',category:'Informasi paket',priority:'Normal',pic:'Customer Service',issue:'Meminta informasi kelanjutan paket.',status:'Baru'}
+];
+const seedPromos=[
+{code:'COWAY-RENEW15',title:'Diskon 15% Perpanjangan Paket Filter',segment:'Perlu Konfirmasi Paket',valid:addDays(14),status:'Aktif',desc:'Nikmati potongan 15% untuk perpanjangan paket filter tahunan agar performa unit tetap optimal.'},
+{code:'BUNDLE-AIR20',title:'Promo Bundling Air Purifier Keluarga',segment:'Semua Pelanggan Aktif',valid:addDays(30),status:'Aktif',desc:'Khusus pelanggan aktif Water Purifier, dapatkan harga spesial penambahan unit Air Purifier C.'},
+{code:'HEART-BONUS',title:'Gratis Pengecekan Kualitas Air Ekstra',segment:'Pelanggan Loyal (> 1 Tahun)',valid:addDays(-5),status:'Berakhir',desc:'Layanan pengecekan TDS & sanitasi ekstra saat kunjungan Heart Service reguler.'}
+];
+const seedOrders=[
+{id:'ORD-001',customer:'CW-004',product:'Water Purifier A',keyInDate:addDays(-35),status:'Pending CCP',note:'Dokumen recurring belum lengkap',autoCancelledAt:null},
+{id:'ORD-002',customer:'CW-008',product:'Water Purifier B',keyInDate:addDays(-12),status:'Pending CCP',note:'Menunggu verifikasi dokumen pendukung',autoCancelledAt:null},
+{id:'ORD-003',customer:'CW-012',product:'Air Purifier C',keyInDate:addDays(-36),status:'Siap Instalasi',note:'CCP telah disetujui; menunggu jadwal instalasi',autoCancelledAt:null},
+{id:'ORD-004',customer:'CW-016',product:'Water Purifier D',keyInDate:addDays(-3),status:'Analisis CCP',note:'Dokumen sedang dianalisis',autoCancelledAt:null}
+];
+
+let customers=JSON.parse(localStorage.getItem('cowayP15Customers')||'null')||seedCustomers;
+let tickets=JSON.parse(localStorage.getItem('cowayP15Tickets')||'null')||seedTickets;
+let promos=JSON.parse(localStorage.getItem('cowayP15Promos')||'null')||seedPromos;
+let orders=JSON.parse(localStorage.getItem('cowayP15Orders')||'null')||seedOrders;
+
+function save(){localStorage.setItem('cowayP15Customers',JSON.stringify(customers));localStorage.setItem('cowayP15Tickets',JSON.stringify(tickets));localStorage.setItem('cowayP15Promos',JSON.stringify(promos));localStorage.setItem('cowayP15Orders',JSON.stringify(orders))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function statusBadge(s){let c=s==='Selesai'||s==='Disetujui'||s==='Siap Instalasi'?'b-green':s==='Diproses'||s==='Pending CCP'||s==='Analisis CCP'||s==='Dokumen Dilengkapi'||s==='Perlu tindak lanjut'?'b-yellow':s==='Urgent'||s==='Batal Otomatis'||s==='Ditolak'?'b-red':s==='Aktif'?'b-green':s==='Berakhir'?'b-gray':'b-blue';return `<span class="badge ${c}">${s}</span>`}
+const customerName=id=>customers.find(c=>c.id===id)?.name||id;
+
+// Aturan proses Coway: Pending CCP yang belum selesai 30 hari sejak key-in dibatalkan otomatis.
+function dayDiffFromKeyIn(dateValue){const start=new Date(dateValue+'T00:00:00');const now=new Date(iso(new Date())+'T00:00:00');return Math.floor((now-start)/86400000)}
+function autoCancelPendingOrders(){let changed=0;orders=orders.map(o=>{if(o.status==='Pending CCP'&&!o.autoCancelledAt&&dayDiffFromKeyIn(o.keyInDate)>=30){changed++;return {...o,status:'Batal Otomatis',autoCancelledAt:iso(new Date()),autoCancelReason:'Pending CCP belum selesai dalam 30 hari sejak key-in'};}return o;});if(changed)save();return changed;}
+function orderDeadline(o){return iso(new Date(new Date(o.keyInDate+'T00:00:00').getTime()+30*86400000));}
+function daysRemaining(o){return 30-dayDiffFromKeyIn(o.keyInDate);}
+
+
+function navigate(page){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById('page-'+page).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ document.getElementById('pageTitle').textContent={dashboard:'Ringkasan Layanan',strategy:'Peta Strategi CRM',customers:'Data Pelanggan',tickets:'Ticketing Keluhan',schedule:'Jadwal Heart Service',promos:'Promosi & Penawaran',orders:'Order & CCP'}[page];
+ renderAll();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+
+function renderDashboard(){
+ let active=tickets.filter(t=>t.status!=='Selesai').length,done=tickets.filter(t=>t.status==='Selesai').length,due=customers.filter(c=>c.next<=addDays(7)&&c.status!=='Nonaktif').length;
+ let pending=orders.filter(o=>o.status==='Pending CCP').length,autoCancelled=orders.filter(o=>o.status==='Batal Otomatis').length;
+ document.getElementById('stats').innerHTML=[['Total pelanggan',customers.length,'Data dummy / simulasi'],['Tiket aktif',active,'Baru + diproses'],['Tiket selesai',done,'Status selesai'],['Perlu dipantau',due,'Heart Service ≤ 7 hari'],['Batal otomatis',autoCancelled,'Order CCP melewati 30 hari']].map(a=>`<div class="stat"><div class="stat-label">${a[0]}</div><div class="stat-value">${a[1]}</div><div class="stat-foot">${a[2]}</div></div>`).join('');
+ document.getElementById('recentTickets').innerHTML=tickets.slice(-5).reverse().map(t=>`<tr><td class="id">${t.id}</td><td>${customerName(t.customer)}</td><td>${t.category}</td><td>${statusBadge(t.status)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada tiket.</td></tr>';
+ let upcoming=customers.filter(c=>c.next>=iso(new Date())&&c.next<=addDays(14)).sort((a,b)=>a.next.localeCompare(b.next)).slice(0,4);
+ document.getElementById('upcoming').innerHTML=upcoming.map(c=>`<div class="schedule-item"><div><strong>${c.name}</strong><small>${c.id} · ${fmt(c.next)}</small></div><button class="action" onclick="makeReminder('${c.id}')">Buat pesan ↗</button></div>`).join('')||'<div class="empty">Tidak ada jadwal 14 hari ke depan.</div>';
+ const recentOrders=orders.slice().sort((a,b)=>b.keyInDate.localeCompare(a.keyInDate)).slice(0,4);
+ document.getElementById('recentOrders').innerHTML=recentOrders.map(o=>`<tr><td class="id">${o.id}</td><td>${customerName(o.customer)}</td><td>${fmt(o.keyInDate)}</td><td>${fmt(orderDeadline(o))}</td><td>${statusBadge(o.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada order.</td></tr>';
+}
+
+
+function renderCustomers(){
+ let q=(document.getElementById('customerSearch')?.value||'').toLowerCase();
+ let data=customers.filter(c=>[c.id,c.name,c.product,c.plan].join(' ').toLowerCase().includes(q));
+ document.getElementById('customerCount').textContent=`${data.length} dari ${customers.length} pelanggan`;
+ document.getElementById('customerRows').innerHTML=data.map(c=>`<tr><td class="id">${c.id}</td><td><strong>${c.name}</strong><br><small class="muted">Persetujuan pesan: ${c.consent}</small></td><td>${c.product}</td><td>${c.plan}</td><td>${fmt(c.install)}</td><td>${fmt(c.last)}</td><td>${fmt(c.next)}</td><td>${statusBadge(c.status)}</td><td><button class="action" onclick="editCustomer('${c.id}')">Edit</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">Data tidak ditemukan.</td></tr>';
+}
+
+function renderTickets(){
+ let q=(document.getElementById('ticketSearch')?.value||'').toLowerCase(),f=document.getElementById('ticketFilter')?.value||'';
+ let data=tickets.filter(t=>([t.id,customerName(t.customer),t.category].join(' ').toLowerCase().includes(q))&&(!f||t.status===f));
+ document.getElementById('ticketRows').innerHTML=data.map(t=>`<tr><td class="id">${t.id}</td><td>${fmt(t.date)}</td><td>${customerName(t.customer)}</td><td>${t.category}<br><small class="muted">${t.issue}</small></td><td>${statusBadge(t.priority)}</td><td>${t.pic}</td><td><select aria-label="Ubah status ${t.id}" onchange="setTicketStatus('${t.id}',this.value)" class="search" style="min-width:115px;padding:6px 8px"><option ${t.status==='Baru'?'selected':''}>Baru</option><option ${t.status==='Diproses'?'selected':''}>Diproses</option><option ${t.status==='Selesai'?'selected':''}>Selesai</option></select></td><td><button class="action" onclick="ticketDetail('${t.id}')">Detail</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">Belum ada tiket yang sesuai.</td></tr>';
+}
+
+function renderSchedule(){
+ document.getElementById('scheduleRows').innerHTML=customers.slice().sort((a,b)=>a.next.localeCompare(b.next)).map(c=>`<tr><td><strong>${c.name}</strong><br><small class="muted">${c.id}</small></td><td>${c.product}</td><td>${fmt(c.next)}</td><td>${c.next<iso(new Date())?statusBadge('Terlambat'):c.next<=addDays(7)?statusBadge('Perlu tindak lanjut'):statusBadge('Terjadwal')}</td><td><button class="action" onclick="makeReminder('${c.id}')">Buat pesan pengingat</button></td></tr>`).join('');
+}
+
+function renderPromos(){
+ let optedIn=customers.filter(c=>c.consent==='Ya').length;
+ document.getElementById('promoEligibleCount').textContent=`Target siap kirim (Opt-in): ${optedIn} dari ${customers.length} pelanggan`;
+ document.getElementById('promoRows').innerHTML=promos.map((p,idx)=>`<tr><td class="id">${p.code}</td><td><strong>${p.title}</strong><br><small class="muted">${p.desc}</small></td><td>${p.segment}</td><td>${fmt(p.valid)}</td><td>${statusBadge(p.status)}</td><td><button class="action" onclick="copyPromoMsg(${idx})">Salin Teks Broadcast ↗</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Belum ada program promosi.</td></tr>';
+}
+
+function renderOrders(){
+ const q=(document.getElementById('orderSearch')?.value||'').toLowerCase(),f=document.getElementById('orderFilter')?.value||'';
+ const data=orders.filter(o=>([o.id,o.customer,customerName(o.customer),o.product].join(' ').toLowerCase().includes(q))&&(!f||o.status===f));
+ const pending=orders.filter(o=>o.status==='Pending CCP').length,auto=orders.filter(o=>o.status==='Batal Otomatis').length,live=orders.filter(o=>o.status!=='Batal Otomatis'&&o.status!=='Ditolak').length;
+ document.getElementById('orderStats').innerHTML=[['Order aktif',live],['Pending CCP',pending],['Batal otomatis',auto]].map(a=>`<div class="stat"><div class="stat-label">${a[0]}</div><div class="stat-value">${a[1]}</div><div class="stat-foot">Data order dummy</div></div>`).join('');
+ document.getElementById('orderRows').innerHTML=data.map(o=>{const remaining=daysRemaining(o);let timeLabel=o.status==='Batal Otomatis'?`Dibatalkan ${fmt(o.autoCancelledAt)}`:o.status==='Pending CCP'?remaining<=0?'Batas terlewati':`${remaining} hari tersisa`:'Tidak berlaku';return `<tr><td class="id">${o.id}</td><td>${customerName(o.customer)}<br><small class="muted">${o.customer}</small></td><td>${o.product}</td><td>${fmt(o.keyInDate)}</td><td>${fmt(orderDeadline(o))}<br><small class="muted">${timeLabel}</small></td><td>${statusBadge(o.status)}</td><td>${o.status==='Batal Otomatis'?`<small class="muted">${o.autoCancelReason||'Batas CCP 30 hari tercapai'}</small>`:`<select class="search" style="min-width:145px;padding:6px 8px" aria-label="Status ${o.id}" onchange="setOrderStatus('${o.id}',this.value)">${['Pending CCP','Dokumen Dilengkapi','Analisis CCP','Disetujui','Ditolak','Siap Instalasi'].map(x=>`<option ${o.status===x?'selected':''}>${x}</option>`).join('')}</select>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">Tidak ada order yang sesuai.</td></tr>';
+}
+
+function renderAll(){
+ autoCancelPendingOrders();
+ renderDashboard();
+ if(document.getElementById('page-customers').classList.contains('active'))renderCustomers();
+ if(document.getElementById('page-tickets').classList.contains('active'))renderTickets();
+ if(document.getElementById('page-schedule').classList.contains('active'))renderSchedule();
+ if(document.getElementById('page-promos').classList.contains('active'))renderPromos();
+ if(document.getElementById('page-orders').classList.contains('active'))renderOrders();
+}
+
+function openCustomer(c){document.getElementById('customerForm').reset();document.getElementById('customerEditId').value='';document.getElementById('customerModalTitle').textContent='Tambah pelanggan';document.getElementById('cId').disabled=false;if(c){document.getElementById('customerEditId').value=c.id;document.getElementById('customerModalTitle').textContent='Edit pelanggan';document.getElementById('cId').value=c.id;document.getElementById('cId').disabled=true;document.getElementById('cName').value=c.name;document.getElementById('cProduct').value=c.product;document.getElementById('cPlan').value=c.plan;document.getElementById('cInstall').value=c.install;document.getElementById('cLast').value=c.last||'';document.getElementById('cNext').value=c.next;document.getElementById('cStatus').value=c.status;document.getElementById('cConsent').value=c.consent}document.getElementById('customerModal').classList.add('show')}
+function editCustomer(id){let c=customers.find(x=>x.id===id);if(c)openCustomer(c)}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.getElementById('customerForm').addEventListener('submit',e=>{e.preventDefault();let old=document.getElementById('customerEditId').value,c={id:document.getElementById('cId').value.trim(),name:document.getElementById('cName').value.trim(),product:document.getElementById('cProduct').value,plan:document.getElementById('cPlan').value,install:document.getElementById('cInstall').value,last:document.getElementById('cLast').value,next:document.getElementById('cNext').value,status:document.getElementById('cStatus').value,consent:document.getElementById('cConsent').value};if(!old&&customers.some(x=>x.id===c.id)){toast('ID pelanggan sudah digunakan');return}if(old){customers=customers.map(x=>x.id===old?c:x)}else customers.push(c);save();closeModal('customerModal');renderAll();toast('Data pelanggan berhasil disimpan')});
+
+function openTicket(){document.getElementById('ticketForm').reset();document.getElementById('tCustomer').innerHTML=customers.map(c=>`<option value="${c.id}">${c.id} — ${c.name}</option>`).join('');document.getElementById('ticketModal').classList.add('show')}
+document.getElementById('ticketForm').addEventListener('submit',e=>{e.preventDefault();let id='TCK-'+String(Math.max(0,...tickets.map(t=>Number(t.id.split('-')[1])||0))+1).padStart(3,'0');tickets.push({id,date:iso(new Date()),customer:document.getElementById('tCustomer').value,category:document.getElementById('tCategory').value,priority:document.getElementById('tPriority').value,pic:document.getElementById('tPic').value,issue:document.getElementById('tIssue').value.trim(),status:'Baru'});save();closeModal('ticketModal');renderAll();toast('Tiket '+id+' berhasil dibuat')});
+function setTicketStatus(id,s){tickets=tickets.map(t=>t.id===id?{...t,status:s}:t);save();renderAll();toast('Status '+id+' diperbarui')}
+function ticketDetail(id){let t=tickets.find(x=>x.id===id);if(t)alert(`${t.id}\nPelanggan: ${customerName(t.customer)}\nKategori: ${t.category}\nPrioritas: ${t.priority}\nPIC: ${t.pic}\nStatus: ${t.status}\nKeluhan: ${t.issue}\n\nSLA usulan: respons ≤ 60 menit; resolusi normal ≤ 48 jam.`)}
+
+function openPromo(){document.getElementById('promoForm').reset();document.getElementById('pValid').value=addDays(14);document.getElementById('promoModal').classList.add('show')}
+document.getElementById('promoForm').addEventListener('submit',e=>{e.preventDefault();let code=document.getElementById('pCode').value.trim().toUpperCase();if(promos.some(p=>p.code===code)){toast('Kode promo sudah ada');return}promos.unshift({code,title:document.getElementById('pTitle').value.trim(),segment:document.getElementById('pSegment').value,valid:document.getElementById('pValid').value,status:document.getElementById('pStatus').value,desc:document.getElementById('pDesc').value.trim()});save();closeModal('promoModal');renderAll();toast('Program promosi berhasil ditambahkan')});
+function copyPromoMsg(idx){let p=promos[idx];if(!p)return;let msg=`[Penawaran Spesial Coway Care]\nHalo Pelanggan Setia Coway, nikmati program "${p.title}" (Kode: ${p.code}).\n${p.desc}\nBerlaku s.d. ${fmt(p.valid)}. Balas pesan ini untuk klaim promo. Terima kasih.`;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(msg).then(()=>toast('Teks broadcast promo disalin ke clipboard.')).catch(()=>prompt('Salin teks broadcast promo berikut:',msg))}else prompt('Salin teks broadcast promo berikut:',msg)}
+
+function openOrder(){document.getElementById('orderForm').reset();document.getElementById('oCustomer').innerHTML=customers.map(c=>`<option value="${c.id}">${c.id} — ${c.name}</option>`).join('');document.getElementById('oKeyIn').value=iso(new Date());document.getElementById('orderModal').classList.add('show')}
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const id='ORD-'+String(Math.max(0,...orders.map(o=>Number(o.id.split('-')[1])||0))+1).padStart(3,'0');orders.push({id,customer:document.getElementById('oCustomer').value,product:document.getElementById('oProduct').value,keyInDate:document.getElementById('oKeyIn').value,status:document.getElementById('oStatus').value,note:document.getElementById('oNote').value.trim(),autoCancelledAt:null});autoCancelPendingOrders();save();closeModal('orderModal');renderAll();const created=orders.find(o=>o.id===id);toast(created.status==='Batal Otomatis'?'Order langsung ditandai Batal Otomatis karena sudah melewati 30 hari.':'Order '+id+' berhasil disimpan')});
+function setOrderStatus(id,status){const target=orders.find(o=>o.id===id);if(!target||target.status==='Batal Otomatis'){toast('Order yang batal otomatis tidak dapat diaktifkan kembali dari demo.');renderOrders();return}target.status=status;autoCancelPendingOrders();save();renderAll();toast('Status order '+id+' diperbarui')}
+
+function makeReminder(id){let c=customers.find(x=>x.id===id);if(!c)return;let msg=`Halo ${c.name}, kami ingin mengingatkan jadwal Heart Service Coway untuk produk ${c.product} pada ${fmt(c.next)}. Silakan hubungi petugas layanan untuk konfirmasi jadwal. Terima kasih.`;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(msg).then(()=>toast('Teks pengingat disalin. Silakan tinjau sebelum dikirim.')).catch(()=>prompt('Salin teks pengingat berikut:',msg))}else prompt('Salin teks pengingat berikut:',msg)}
+function exportCSV(){let rows=[['ID','Nama Samaran','Produk','Paket','Instalasi','Servis Terakhir','Heart Service Berikutnya','Status','Persetujuan Pesan'],...customers.map(c=>[c.id,c.name,c.product,c.plan,c.install,c.last,c.next,c.status,c.consent])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='coway_p11_data_pelanggan_dummy.csv';a.click();URL.revokeObjectURL(a.href);toast('CSV berhasil diekspor')}
+function resetDemo(){if(confirm('Kembalikan data ke 20 pelanggan, 4 tiket, 3 promo, dan 4 order contoh?')){localStorage.removeItem('cowayP15Customers');localStorage.removeItem('cowayP15Tickets');localStorage.removeItem('cowayP15Promos');localStorage.removeItem('cowayP15Orders');customers=seedCustomers;tickets=seedTickets;promos=seedPromos;orders=seedOrders;autoCancelPendingOrders();renderAll();toast('Data demo P15 dikembalikan')}}
+
+window.cowayDemo={get customers(){return customers},get tickets(){return tickets},get promos(){return promos},get orders(){return orders},runAutoCancel:()=>{const n=autoCancelPendingOrders();renderAll();return n},resetDemo};
+autoCancelPendingOrders();save();renderAll();
+setInterval(()=>{if(autoCancelPendingOrders())renderAll()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoCancelPendingOrders())renderAll()});
+</script>
+</body></html>
